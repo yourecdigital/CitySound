@@ -1,7 +1,8 @@
 "use client"
 
+import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { CheckCircle2, Users, Award, Clock } from "lucide-react"
+import { CheckCircle2, Users, Award, Clock, LucideIcon } from "lucide-react"
 import { motion } from "framer-motion"
 import { Breadcrumbs } from "@/components/Breadcrumbs"
 import { EquipmentBrands } from "@/components/EquipmentBrands"
@@ -29,6 +30,34 @@ const stats = [
   { icon: Award, label: "Лет опыта", value: "15+", description: "На рынке проката" },
   { icon: Clock, label: "Мероприятий", value: "1000+", description: "Успешно проведено" },
 ]
+
+function AnimatedIcon({ 
+  Icon, 
+  className, 
+  rotate = 360 
+}: { 
+  Icon: LucideIcon
+  className?: string
+  rotate?: number
+}) {
+  const [hasAnimated, setHasAnimated] = useState(false)
+
+  const handleMouseEnter = () => {
+    if (!hasAnimated) {
+      setHasAnimated(true)
+    }
+  }
+
+  return (
+    <motion.div
+      onMouseEnter={handleMouseEnter}
+      animate={hasAnimated ? { scale: 1.1, rotate } : { scale: 1, rotate: 0 }}
+      transition={{ duration: 0.5 }}
+    >
+      <Icon className={className} />
+    </motion.div>
+  )
+}
 
 export default function AboutPage() {
   return (
@@ -69,12 +98,11 @@ export default function AboutPage() {
                       <Card className="border-0 bg-transparent">
                         <CardHeader>
                           <div className="flex items-start gap-4">
-                            <motion.div
-                              whileHover={{ scale: 1.1, rotate: 5 }}
-                              transition={{ type: "spring", stiffness: 300 }}
-                            >
-                              <Icon className="h-8 w-8 text-primary mt-1" />
-                            </motion.div>
+                            <AnimatedIcon 
+                              Icon={Icon} 
+                              className="h-8 w-8 text-primary mt-1"
+                              rotate={5}
+                            />
                             <div>
                               <CardTitle>{principle.title}</CardTitle>
                             </div>
@@ -107,12 +135,11 @@ export default function AboutPage() {
                     <HoverBorderGradient>
                       <Card className="text-center border-0 bg-transparent">
                         <CardHeader>
-                          <motion.div
-                            whileHover={{ scale: 1.1, rotate: 360 }}
-                            transition={{ duration: 0.5 }}
-                          >
-                            <Icon className="h-12 w-12 mx-auto mb-4 text-primary" />
-                          </motion.div>
+                          <AnimatedIcon 
+                            Icon={Icon} 
+                            className="h-12 w-12 mx-auto mb-4 text-primary"
+                            rotate={360}
+                          />
                           <CardTitle className="text-3xl mb-2">
                             {stat.value.match(/\d+/) ? (
                               <AnimatedNumbers

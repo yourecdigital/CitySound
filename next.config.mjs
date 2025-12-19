@@ -1,8 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'export',
   images: {
-    domains: ['citysound.ru'],
+    unoptimized: true,
   },
+  trailingSlash: true,
 };
 
 export default nextConfig;

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import Image from "next/image"
 import { usePreloader } from "@/components/preloader/ContentWrapper"
 
 export function PagePreloader() {
@@ -76,11 +77,18 @@ export function PagePreloader() {
             initial={{ opacity: 0, y: 20, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.6, type: "spring" }}
-            className="mb-4 sm:mb-6 md:mb-8 text-center w-full"
+            className="mb-4 sm:mb-6 md:mb-8 text-center w-full flex flex-col items-center"
           >
-            <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-primary leading-tight">
-              СитиСаунд
-            </h1>
+            <div className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 lg:w-56 lg:h-56 mb-3 sm:mb-4">
+              <Image
+                src="/logo.png"
+                alt="СитиСаунд"
+                fill
+                className="object-contain"
+                priority
+                sizes="(max-width: 640px) 128px, (max-width: 768px) 160px, (max-width: 1024px) 192px, 224px"
+              />
+            </div>
             <p className="text-xs sm:text-sm md:text-base text-muted-foreground mt-2 sm:mt-3 px-4">
               Профессиональное оборудование для мероприятий
             </p>
@@ -99,15 +107,9 @@ export function PagePreloader() {
 
             {/* Индикатор процентов - адаптивный, по центру, без мерцания */}
             <div className="mt-3 sm:mt-4 text-center">
-              <motion.span
-                className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-primary inline-block tabular-nums"
-                key={Math.floor(progress)}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.15, ease: "easeOut" }}
-              >
+              <span className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-primary inline-block tabular-nums">
                 {Math.round(progress)}%
-              </motion.span>
+              </span>
             </div>
           </div>
 

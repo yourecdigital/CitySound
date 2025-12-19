@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { useState } from "react"
 import { Menu, X, Phone, Mail } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -42,7 +43,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       {/* Top Bar */}
-      <div className="border-b bg-muted/40">
+      <div className="border-b bg-muted/40 hidden md:block">
         <div className="container flex h-10 items-center justify-between text-sm">
           <div className="flex items-center gap-4">
             <PhoneLink className="flex items-center gap-2 text-foreground/80 hover:text-primary transition-colors">
@@ -92,8 +93,15 @@ export function Header() {
 
       {/* Main Navigation */}
       <div className="container flex h-16 items-center justify-between">
-        <Link href="/" className="text-2xl font-bold text-primary">
-          СитиСаунд
+        <Link href="/" className="relative h-10 w-32 sm:h-12 sm:w-40 hover:opacity-80 transition-opacity">
+          <Image
+            src="/logo.png"
+            alt="СитиСаунд"
+            fill
+            className="object-contain"
+            priority
+            sizes="(max-width: 640px) 128px, 160px"
+          />
         </Link>
 
         {/* Desktop Navigation */}

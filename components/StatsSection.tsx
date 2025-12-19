@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import { motion } from "framer-motion"
 import { Users, Award, Clock, CheckCircle2 } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -11,6 +12,50 @@ const stats = [
   { icon: Clock, label: "Мероприятий", value: "1000+", description: "Успешно проведено" },
   { icon: CheckCircle2, label: "Гарантия", value: "100%", description: "Качество услуг" },
 ]
+
+function IconCard({ stat, index, Icon }: { stat: typeof stats[0], index: number, Icon: typeof Users }) {
+  const [hasAnimated, setHasAnimated] = useState(false)
+
+  const handleMouseEnter = () => {
+    if (!hasAnimated) {
+      setHasAnimated(true)
+    }
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.9 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+      onMouseEnter={handleMouseEnter}
+      className="h-full"
+    >
+      <Card className="text-center hover:shadow-lg transition-shadow h-full">
+        <CardHeader>
+          <motion.div
+            animate={hasAnimated ? { scale: 1.1, rotate: 360 } : { scale: 1, rotate: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <Icon className="h-12 w-12 mx-auto mb-4 text-primary" />
+          </motion.div>
+          <CardTitle className="text-3xl mb-2">
+            {stat.value.match(/\d+/) ? (
+              <AnimatedNumbers 
+                value={parseInt(stat.value)} 
+                suffix={stat.value.replace(/\d+/g, '')}
+              />
+            ) : (
+              stat.value
+            )}
+          </CardTitle>
+          <CardDescription className="text-base">{stat.label}</CardDescription>
+          <p className="text-sm text-muted-foreground mt-2">{stat.description}</p>
+        </CardHeader>
+      </Card>
+    </motion.div>
+  )
+}
 
 export function StatsSection() {
   return (
@@ -35,36 +80,7 @@ export function StatsSection() {
           {stats.map((stat, index) => {
             const Icon = stat.icon
             return (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-              >
-                <Card className="text-center hover:shadow-lg transition-shadow">
-                  <CardHeader>
-                    <motion.div
-                      whileHover={{ scale: 1.1, rotate: 360 }}
-                      transition={{ duration: 0.5 }}
-                    >
-                      <Icon className="h-12 w-12 mx-auto mb-4 text-primary" />
-                    </motion.div>
-                    <CardTitle className="text-3xl mb-2">
-                      {stat.value.match(/\d+/) ? (
-                        <AnimatedNumbers 
-                          value={parseInt(stat.value)} 
-                          suffix={stat.value.replace(/\d+/g, '')}
-                        />
-                      ) : (
-                        stat.value
-                      )}
-                    </CardTitle>
-                    <CardDescription className="text-base">{stat.label}</CardDescription>
-                    <p className="text-sm text-muted-foreground mt-2">{stat.description}</p>
-                  </CardHeader>
-                </Card>
-              </motion.div>
+              <IconCard key={stat.label} stat={stat} index={index} Icon={Icon} />
             )
           })}
         </div>
